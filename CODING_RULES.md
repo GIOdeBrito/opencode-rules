@@ -7,6 +7,61 @@
 - Write idiomatic code tailored to the target language and framework.
 - Do not extract private helper functions, sub-routines, or utilities that are only called once. Keep single-use logic inline within its parent method, using clear spacing or brief comments to separate logical phases.
 
+## Architecture & Paradigm
+- Separate data from behavior: represent domain state as plain data objects, structs, or records rather than class instances with bound methods.
+- Implement business logic as standalone, stateless functions inside domain modules that accept state explicitly as parameters; avoid hidden module-level mutable singletons.
+- Reserve classes or interfaces strictly for stateful I/O lifecycle boundaries (e.g., network sockets, hardware handles) or polymorphic dependency injection across major subsystems.
+- Avoid inheritance hierarchies; compose behavior by passing plain data structures through explicit function pipelines.
+- When frameworks mandate classes (e.g., API controllers, ORM entities, or framework entry points), keep those classes as thin adapter shells that validate input and immediately delegate to standalone domain functions.
+
+## Data vs. Behavior Separation
+
+```Javascript
+// Bad code
+// Couples state and behavior in a class; harder to serialize and tree-shake
+class DatabaseConnection
+{
+    constructor(connString)
+    {
+        this.string = connString;
+        this.client = null;
+    }
+
+    connect()
+    {
+        this.client = createClient(this.string);
+    }
+}
+
+// Good code
+// Plain data structure paired with explicit, standalone module functions
+function createDatabaseConnection (connString)
+{
+    return {
+        string: connString,
+        client: null
+    };
+}
+
+function connect (db)
+{
+    if(db.client)
+    {
+        return {
+            message: 'Client is connected already',
+            error: true
+        };
+    }
+
+    db.client = createClient(db.string);
+
+    return {
+        message: 'Connected',
+        error: false
+    };
+}
+```
+
 ## Naming & Documentation
 - Use descriptive, intention-revealing names for variables, functions, and types; prioritize clarity over brevity.
 - Comment only the "why" behind non-obvious business logic, trade-offs, or invariants; omit comments that merely restate what the code does.
@@ -32,7 +87,7 @@
 Example:
 
 ```JavaScript
-method (x, y, z)
+function method (x, y, z)
 {
     // Code
 }
