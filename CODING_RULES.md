@@ -84,14 +84,7 @@ function connect (db)
 * Declare variables immediately before they are first used, inside the narrowest possible block scope (`if`, `for`, `try`, etc.);
 * Prefer `const` / `final` / `val` at the exact point of initialization rather than declaring uninitialized mutable variables early.
 
-Example:
-
 ```JavaScript
-function method (x, y, z)
-{
-    // Code
-}
-
 function method (x, y, z)
 {
     // Code
@@ -110,9 +103,7 @@ lambdaExp.func(x => {
     
     // code goes here, always break the first line
 });
-```
 
-```JavaScript
 // Full braces, never compact code
 expression(x)
 {
@@ -126,9 +117,7 @@ expression(x)
 // Bad code
 // Single lined without brackets
 if (condition) method();
-```
 
-```Javascript
 // Good code
 // Wrapped in brackets; K&R allowed because the body is a single line
 if(condition) {
@@ -150,9 +139,7 @@ if (typeof dialog.showModal === 'function') {
 } else {
     dialog.setAttribute('open', '');
 }
-```
 
-```Javascript
 // Good code
 // Use of early return
 // Brackets are in Allman style
@@ -179,9 +166,7 @@ if (condition) {
 else if (condition) {
     method();
 }
-```
 
-```Javascript
 // Good code
 // They are close to each other
 if(condition) {
@@ -214,10 +199,7 @@ if(condition)
     method();
 }
 method().dosomething();
-```
 
-
-```Javascript
 // Good code
 // Properly separated for legibility based on relationship
 if(condition)
@@ -262,9 +244,7 @@ function processOrder(order, taxRate) {
     total = subtotal - discount + tax;
     return total;
 }
-```
 
-```javascript
 // Good code
 function processOrder(order, taxRate)
 {
