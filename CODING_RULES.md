@@ -5,14 +5,14 @@
 - Apply the Single Responsibility Principle to modules, classes, and public entry points, not by fragmenting single-caller internal procedures into tiny wrapper functions.
 - Separate concerns according to project architecture: place utilities shared by two or more call sites in dedicated helper/utility modules rather than inside controllers or domain handlers.
 - Write idiomatic code tailored to the target language and framework.
-- Do not extract private helper functions, sub-routines, or utilities that are only called once. Keep single-use logic inline within its parent method, using clear spacing or brief comments to separate logical phases.
+- Do not extract private helper functions, sub-routines, or utilities that are only called once. Keep single-use logic inline within its parent function or method, using clear spacing or brief comments to separate logical phases.
 
 ## Architecture & Paradigm
-- Separate data from behavior: represent domain state as plain data objects, structs, or records rather than class instances with bound methods.
-- Implement business logic as standalone, stateless functions inside domain modules that accept state explicitly as parameters; avoid hidden module-level mutable singletons.
-- Reserve classes or interfaces strictly for stateful I/O lifecycle boundaries (e.g., network sockets, hardware handles) or polymorphic dependency injection across major subsystems.
-- Avoid inheritance hierarchies; compose behavior by passing plain data structures through explicit function pipelines.
-- When frameworks mandate classes (e.g., API controllers, ORM entities, or framework entry points), keep those classes as thin adapter shells that validate input and immediately delegate to standalone domain functions.
+- Be pragmatic and respect context: before writing code, analyze the existing codebase, framework conventions, and architectural patterns, adapting to how the project is structured rather than forcing an incompatible paradigm.
+- When starting fresh or working within flexible architectures, prefer separating data from behavior: represent domain state as plain data objects, structs, or records, and implement business logic as standalone, stateless functions that accept state explicitly.
+- Avoid hidden module-level mutable singletons and deep inheritance hierarchies; compose behavior by passing plain data structures through explicit function pipelines where possible.
+- Reserve classes and interfaces for stateful I/O lifecycle boundaries (e.g., network sockets, hardware handles), polymorphic dependency injection, or frameworks and engines that explicitly enforce OOP (e.g., API controllers, ORM entities, Godot nodes).
+- Inside framework-mandated classes, keep the class focused on lifecycle and boundary wiring, delegating core domain calculations and state transformations to standalone functions.
 
 ## Data vs. Behavior Separation
 
@@ -65,6 +65,29 @@ function connect (db)
 ## Naming & Documentation
 - Use descriptive, intention-revealing names for variables, functions, and types; prioritize clarity over brevity.
 - Comment only the "why" behind non-obvious business logic, trade-offs, or invariants; omit comments that merely restate what the code does.
+- Use single-line comment syntax (`//`, `#`, etc.) exclusively for all comments, including multi-line explanations; never use block/multi-line comment syntax (`/* ... */`, `""" ... """`, etc.).
+
+```Javascript
+// Bad code
+/*
+ * This method does this
+ * also does that, but better 
+ * author: someone
+ */
+function method ()
+{
+    ...
+}
+
+// Good code
+// This method does this
+// also does that, but better 
+// author: someone
+function method ()
+{
+    ...
+}
+```
 
 ## Type Safety & Error Handling
 - Enforce strict static typing; never use `any`, type assertions, or casts to bypass the type system.
@@ -78,7 +101,7 @@ function connect (db)
 - Prefer standard library APIs over adding external dependencies unless strictly necessary.
 
 ## Coding Style Rules:
-* Follow Allman's identation style unless the language has a strongly stablished or enforced syntax/paradigm;
+* Follow Allman's identation style unless the language has a strongly established or enforced syntax/paradigm;
 * Use tabs instead of spaces for indentation;
 * Do NOT group or pre-declare all variables at the top of a file, class, or function;
 * Declare variables immediately before they are first used, inside the narrowest possible block scope (`if`, `for`, `try`, etc.);
