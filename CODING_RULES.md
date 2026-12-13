@@ -94,8 +94,35 @@ function method ()
 - Fail fast on invalid state or unrecoverable errors.
 - Never suppress, swallow, or silently ignore exceptions or error return values.
 - Do not employ monkey-patching, reflection hacks, or runtime workarounds.
-- Validate external inputs and scene/dependency bindings once at system boundaries (constructors, API handlers, parsers); trust internal state thereafter and never re-validate data inside private methods.
+- Validate external inputs once at system boundaries (API handlers, parsers, user input); trust internal state and architectural wiring thereafter, never re-validating data or dependencies inside internal methods.
 - Establish valid object state once during initialization; do not duplicate initialization or lookup logic across lifecycle and update methods.
+- Never add defensive null/undefined checks, optional chaining (`?.`), nullish coalescing fallbacks (`??`), ternary null-guards, or silent early returns for required dependencies, wiring, or internal state.
+- Never write "lazy reheal" logic (re-fetching or re-initializing missing dependencies inside update loops or helper methods) to mask initialization or wiring bugs.
+- Let broken invariants, missing configuration, and invalid references throw immediately at the point of dereference so architectural and wiring defects surface at their source.
+- Only guard against genuinely valid runtime lifecycle states (e.g., transient resource disposal during teardown or transition boundaries), and only when explicitly required by the domain lifecycle.
+
+```Javascript
+// Bad code
+// Masks missing architectural wiring with a ternary guard, fallback value, and silent return
+function updateDrag(levelManager)
+{
+	const drag = levelManager ? levelManager.getDragControl() : null;
+	if(!drag)
+	{
+		return;
+	}
+
+	applyDrag(drag);
+}
+
+// Good code
+// Trusts required wiring; throws immediately if levelManager or drag is missing
+function updateDrag(levelManager)
+{
+	const drag = levelManager.getDragControl();
+	applyDrag(drag);
+}
+```
 
 ## Security & Dependencies
 - Use parameterized queries or query builders for database operations; never concatenate raw strings into SQL queries.
