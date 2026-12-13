@@ -94,9 +94,10 @@ function method ()
 - Fail fast on invalid state or unrecoverable errors.
 - Never suppress, swallow, or silently ignore exceptions or error return values.
 - Do not employ monkey-patching, reflection hacks, or runtime workarounds.
+- Validate external inputs and scene/dependency bindings once at system boundaries (constructors, API handlers, parsers); trust internal state thereafter and never re-validate data inside private methods.
+- Establish valid object state once during initialization; do not duplicate initialization or lookup logic across lifecycle and update methods.
 
 ## Security & Dependencies
-- Validate and sanitize all external inputs at system boundaries (API handlers, CLI arguments, file parsers).
 - Use parameterized queries or query builders for database operations; never concatenate raw strings into SQL queries.
 - Prefer standard library APIs over adding external dependencies unless strictly necessary.
 
